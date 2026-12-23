@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8ce5e2">
+<title>Monkey Time!</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="play">
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="@PORTRAIT@"><img id="jungle" alt="" src="@JUNGLE@" draggable="false"></picture>
+  <img id="sheet" alt="" hidden src="@MONKEY@">
+  <canvas id="stage" aria-label="A smiling monkey hanging in the jungle. Tap or drag the monkey to play."></canvas>
+  <h1 aria-label="Monkey Time!">
+    <svg viewBox="0 0 310 184" aria-hidden="true">
+      <defs>
+        <path id="curve" d="M6 97 Q140 44 304 83"/>
+        <linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#fff68a"/><stop offset=".46" stop-color="#ffdf44"/><stop offset="1" stop-color="#ffb519"/></linearGradient>
+        <g id="title">
+          <text font-size="78"><textPath href="#curve" startOffset="50%" text-anchor="middle" textLength="261">Monkey</textPath></text>
+          <text x="155" y="146" text-anchor="middle" font-size="85" transform="rotate(-3 155 140)">Time!</text>
+        </g>
+      </defs>
+      <g stroke-linejoin="round" fill="#57270f" stroke="#57270f">
+        <use href="#title" stroke-width="16" y="7"/>
+        <use href="#title" stroke-width="15"/>
+        <use href="#title" stroke="#ca6814" stroke-width="2" fill="#ca6814" y="4"/>
+      </g>
+      <text fill="url(#gold)" font-size="78"><textPath href="#curve" startOffset="50%" text-anchor="middle" textLength="261">Monkey</textPath></text>
+      <text x="155" y="146" text-anchor="middle" fill="#fffadc" font-size="85" transform="rotate(-3 155 140)">Time!</text>
+      <g fill="#ffe451" stroke="#662d10" stroke-width="5" stroke-linejoin="round">
+        <path d="M271 99 Q273 114 286 116 Q273 119 270 134 Q268 119 255 117 Q268 114 271 99Z"/>
+        <path d="M39 113 Q42 128 55 130 Q42 134 40 149 Q37 134 24 131 Q37 128 39 113Z"/>
+      </g>
+    </svg>
+  </h1>
+  <nav aria-label="Playback controls">
+    <button id="mode" lang="es" aria-pressed="false" title="Aprender en español">
+      <svg viewBox="0 0 42 36" aria-hidden="true">
+        <g class="off" stroke="#74370f" stroke-linejoin="round" stroke-width="2.4">
+          <path fill="#59beff" d="M2 7H40V32Q31 28 21 33Q12 28 2 32Z"/>
+          <path fill="#fffdf3" d="M21 7Q14 2 5 4V27Q14 25 21 30Q28 25 37 27V4Q28 2 21 7Z"/>
+          <path d="M21 7V29 M9 11L16 12 M9 17L16 18 M26 12L33 11 M26 18L33 17" stroke-linecap="round"/>
+        </g>
+        <path class="on" fill="#ffb02c" stroke="#6b3313" stroke-width="3" stroke-linejoin="round" d="M10 3L36 18L10 33Z"/>
+      </svg><span class="off">Aprender</span><span class="on">Jugar</span>
+    </button>
+    <button id="auto" aria-pressed="false" title="Start continuous play">
+      Auto <span aria-hidden="true"></span>
+    </button>
+    <button id="sound" aria-label="Mute sounds" title="Mute sounds" aria-pressed="true">
+      <svg viewBox="0 0 36 36"><path fill="currentColor" d="M4 13 Q4 11 7 11 H10 L18 5 Q21 3 21 7 V29 Q21 33 18 31 L10 25 H7 Q4 25 4 22Z"/>
+      <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+        <path class="on" d="M25 13 Q29 18 25 23 M29 8 Q37 18 29 28"/>
+        <path class="off" d="M25 14 L32 22 M32 14 L25 22"/>
+      </g></svg>
+    </button>
+    <button id="pause" aria-label="Pause" title="Pause" aria-pressed="false">
+      <svg viewBox="0 0 36 36" fill="currentColor">
+        <path class="on" d="M10 6 Q7 4 7 9 V27 Q7 32 11 30 L30 20 Q33 18 30 16Z"/>
+        <g class="off"><rect x="7" y="5" width="8" height="26" rx="3"/><rect x="21" y="5" width="8" height="26" rx="3"/></g>
+      </svg>
+    </button>
+    <button id="full" aria-label="Full screen" title="Full screen" aria-pressed="false">
+      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round">
+        <path class="off" d="M6 14 V6 H14 M22 6 H30 V14 M30 22 V30 H22 M14 30 H6 V22"/>
+        <path class="on" d="M5 13 H13 V5 M23 5 V13 H31 M31 23 H23 V31 M13 31 V23 H5"/>
+      </svg>
+    </button>
+  </nav>
+  <button id="card" hidden lang="es" title="Repetir" aria-live="polite" aria-atomic="true">
+    <span id="symbol"></span><span id="word"></span>
+  </button>
+  <section id="lesson" hidden lang="es" aria-label="Aprender en español">
+    <button id="numbers" style="--top:#fff688;--base:#ffcc31;--edge:#db8211">
+      <strong>123</strong><span>Números</span>
+    </button>
+    <button id="letters" style="--top:#ffc0da;--base:#ff81ab;--edge:#df4775">
+      <strong>ABC</strong><span>Letras</span>
+    </button>
+    <button id="animals" style="--top:#e7bcff;--base:#bf89ff;--edge:#8851d2">
+      <svg viewBox="0 0 80 70" aria-hidden="true">
+        <g fill="#fff5df" stroke="#632d4d" stroke-width="3.6" transform="rotate(-9 40 35)">
+          <ellipse cx="12" cy="29" rx="8" ry="11" transform="rotate(-23 12 29)"/>
+          <ellipse cx="30" cy="16" rx="8.5" ry="12"/>
+          <ellipse cx="51" cy="16" rx="8.5" ry="12"/>
+          <ellipse cx="68" cy="29" rx="8" ry="11" transform="rotate(23 68 29)"/>
+          <path d="M22 43Q40 15 58 43C74 63 58 69 47 64Q40 61 33 64C22 69 6 63 22 43Z"/>
+        </g>
+      </svg><span>Animales</span>
+    </button>
+    <button id="back" title="Anterior" aria-label="Anterior" style="--top:#91eeff;--base:#47c5ff;--edge:#207cc6">
+      <svg viewBox="0 0 80 70"><path id="arrow" d="M9 35L41 6Q46 1 46 8V21H68Q72 21 72 26V44Q72 49 67 49H46V62Q46 69 41 64Z" fill="#fffdf1" stroke="#225182" stroke-width="4" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="repeat" style="--top:#bcf984;--base:#7edf56;--edge:#45a638">
+      <svg viewBox="0 0 80 70"><path fill="#fffce1" stroke="#285126" stroke-width="4" stroke-linejoin="round" d="M14 22H26L40 9Q44 6 44 12V58Q44 64 40 61L26 48H14Q10 48 10 43V27Q10 22 14 22Z"/><path d="M54 23Q63 35 54 47M62 15Q80 35 62 55" stroke="#285126" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg>
+      <span>Repetir</span>
+    </button>
+    <button id="forward" title="Siguiente" aria-label="Siguiente" style="--top:#91eeff;--base:#47c5ff;--edge:#207cc6">
+      <svg viewBox="0 0 80 70"><use href="#arrow" transform="translate(80 0) scale(-1 1)"/></svg>
+    </button>
+  </section>
+  <section id="moves" aria-label="Monkey moves">
+    <button id="swing" style="--top:#fff688;--base:#ffcc31;--edge:#db8211">
+      <svg viewBox="0 0 80 70">
+        <g stroke="#743610" stroke-linejoin="round" stroke-width="3.4">
+          <path fill="#ffb817" d="M50 14 Q46 35 33 41 Q22 48 9 44 L7 51 Q26 70 53 53 Q69 42 65 21 L61 10Z"/>
+          <path fill="#ffe643" d="M47 6 L57 6 L59 18 C63 39 40 60 15 54 Q7 52 6 46 L7 42 Q34 43 47 21Z"/>
+          <path fill="#805022" d="M47 6 L57 6 L58 12 L47 13Z M7 42 L11 42 L10 49 L5 47Z"/>
+        </g>
+        <path fill="none" stroke="#fff9ac" stroke-width="4" stroke-linecap="round" d="M49 22 Q42 43 18 46"/>
+        <path d="M66 14 Q75 22 71 33 M29 62 Q38 65 46 61" fill="none" stroke="#a9570b" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <span>Swing</span>
+    </button>
+    <button id="bounce" style="--top:#ffa498;--base:#ff7267;--edge:#d84034">
+      <svg viewBox="0 0 80 70">
+        <g transform="rotate(-20 40 31)">
+          <circle cx="40" cy="30" r="25" fill="#fff9d7"/>
+          <path fill="#ff423c" d="M16 24 Q23 19 34 19 Q40 10 54 10 Q44 2 32 6 Q20 10 16 24 M34 19 Q55 12 65 29 Q65 40 58 47 Q53 24 34 19 M34 19 Q21 35 31 53 Q39 57 47 54 Q32 42 34 19"/>
+          <path d="M34 19 Q58 21 62 41 L65 30 Q55 13 34 19 M34 19 Q15 21 16 37 Q17 45 26 51 Q21 32 34 19" fill="#ffba21"/>
+          <path d="M17 37 Q43 60 63 23 Q68 47 44 55 Q25 58 17 37" fill="#852e0b" opacity=".17"/>
+          <circle cx="33" cy="19" r="5.5" fill="#fffde1" stroke="#bf5022" stroke-width="2"/>
+          <circle cx="40" cy="30" r="25" fill="none" stroke="#762519" stroke-width="3.5"/>
+          <path d="M25 17 Q28 13 33 12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <path d="M15 60 L9 55 M65 60 L71 55 M23 64 Q40 60 57 64" fill="none" stroke="#97391e" stroke-linecap="round" stroke-width="3.5"/>
+      </svg>
+      <span>Bounce</span>
+    </button>
+    <button id="spin" style="--top:#91eeff;--base:#47c5ff;--edge:#207cc6">
+      <svg viewBox="0 0 80 70">
+        <g fill="#f3fdff" stroke="#174c86" stroke-width="3.5" stroke-linejoin="round">
+          <path id="turn" d="M9 35 C10 11 37 -4 57 14 L64 7 Q68 4 68 10 L69 29 Q69 33 65 33 L45 31 Q41 30 44 27 L50 21 Q32 11 15 36 Q9 42 9 35Z"/>
+          <use href="#turn" transform="rotate(180 40 35)"/>
+        </g>
+        <path d="M58 25 L64 26 L64 19 M22 45 L16 44 L16 51" fill="none" stroke="#9cdfff" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span>Spin</span>
+    </button>
+    <button id="dance" style="--top:#e7bcff;--base:#bf89ff;--edge:#8851d2">
+      <svg viewBox="0 0 80 70">
+        <g stroke="#57245f" stroke-width="3.7" stroke-linejoin="round">
+          <path fill="#ff63ae" d="M23 45 V17 L61 7 Q65 6 65 11 V46 C65 57 44 61 43 50 Q42 39 56 39 V24 L32 30 V53 C32 65 10 68 10 56 Q10 46 23 45Z"/>
+          <path fill="#fff37c" stroke-width="2.7" d="M12 14 Q13 22 20 24 Q13 26 12 34 Q10 26 4 24 Q10 22 12 14 M70 49 Q72 56 77 57 Q72 59 70 65 Q69 59 63 57 Q69 56 70 49Z"/>
+        </g>
+        <path d="M28 21 L59 13 M16 54 L20 52 M49 47 L53 45" stroke="#ffcadd" stroke-width="3.8" stroke-linecap="round"/>
+      </svg>
+      <span>Dance</span>
+    </button>
+    <button id="peek" style="--top:#bcf984;--base:#7edf56;--edge:#45a638">
+      <svg viewBox="0 0 80 70">
+        <g stroke="#354525" stroke-width="3.3" transform="rotate(-7 40 36)">
+          <ellipse cx="24" cy="36" rx="16.5" ry="24" fill="#fffcef"/>
+          <ellipse cx="56" cy="36" rx="16.5" ry="24" fill="#fffcef"/>
+          <path d="M13 44 Q26 61 37 40 Q35 57 24 57 Q16 57 13 44 M45 44 Q58 61 69 40 Q67 57 56 57 Q48 57 45 44" fill="#bee6d7" stroke="none"/>
+          <g stroke="none" fill="#432b20"><ellipse cx="29" cy="38" rx="9" ry="13"/><ellipse cx="61" cy="38" rx="9" ry="13"/></g>
+          <g stroke="none" fill="white"><circle cx="32" cy="33" r="3.8"/><circle cx="64" cy="33" r="3.8"/></g>
+        </g>
+      </svg>
+      <span>Peekaboo</span>
+    </button>
+    <button id="magic" style="--top:#ffd48d;--base:#ff9944;--edge:#e26321">
+      <svg viewBox="0 0 80 70">
+        <g stroke="#763513" stroke-linejoin="round" stroke-width="3.5">
+          <path d="M11 55 L43 23 L51 31 L19 63 Q15 66 11 62 Q8 59 11 55Z" fill="#9d62f4"/>
+          <path fill="#fffcef" d="M27 39 L35 47 L43 39 L35 31Z"/>
+          <path fill="#ffdf22" d="M41 8 Q41 3 46 6 L56 13 L68 11 Q73 11 71 16 L66 27 L72 37 Q74 42 69 42 L56 40 L47 49 Q43 52 42 47 L40 35 L29 29 Q24 26 29 23 L40 19Z"/>
+        </g>
+        <path fill="#fffed0" d="M46 11 L54 17 L46 21 L36 26 L45 24Z"/>
+        <path d="M15 12 Q16 22 24 24 Q16 26 15 35 Q13 26 6 24 Q13 22 15 12 M62 48 Q63 55 70 57 Q63 58 62 65 Q60 58 54 57 Q60 55 62 48" fill="#fffadc" stroke="#a34816" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <span>Magic</span>
+    </button>
+  </section>
+</main>
+<script>/*GAME*/</script>
+<!--LICENSES-->
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+.recordings/
+/Monkey Time.html
+/dist/
+.env
+.env.*

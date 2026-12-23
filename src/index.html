@@ -74,43 +74,85 @@
     <span id="symbol"></span><span id="word"></span>
   </button>
   <section id="lesson" hidden lang="es" aria-label="Aprender en español">
-    <button id="numbers" style="--top:#fff688;--base:#ffcc31;--edge:#db8211">
-      <strong>123</strong><span>Números</span>
-    </button>
-    <button id="letters" style="--top:#ffc0da;--base:#ff81ab;--edge:#df4775">
-      <strong>ABC</strong><span>Letras</span>
-    </button>
-    <button id="animals" style="--top:#e7bcff;--base:#bf89ff;--edge:#8851d2">
-      <svg viewBox="0 0 80 70" aria-hidden="true">
-        <g fill="#fff5df" stroke="#632d4d" stroke-width="3.6" transform="rotate(-9 40 35)">
-          <ellipse cx="12" cy="29" rx="8" ry="11" transform="rotate(-23 12 29)"/>
-          <ellipse cx="30" cy="16" rx="8.5" ry="12"/>
-          <ellipse cx="51" cy="16" rx="8.5" ry="12"/>
-          <ellipse cx="68" cy="29" rx="8" ry="11" transform="rotate(23 68 29)"/>
-          <path d="M22 43Q40 15 58 43C74 63 58 69 47 64Q40 61 33 64C22 69 6 63 22 43Z"/>
-        </g>
-      </svg><span>Animales</span>
-    </button>
-    <button id="colors" style="--top:#a3ffeb;--base:#42dfc5;--edge:#189c90">
-      <svg viewBox="0 0 80 70" aria-hidden="true">
-        <path fill="#fff5df" stroke="#743610" stroke-width="3.6" d="M41 5C20 5 5 20 5 39C5 55 18 65 34 65C43 65 47 60 43 53C38 45 45 41 54 44C67 49 75 42 75 32C75 16 59 5 41 5Z"/>
-        <circle cx="23" cy="47" r="7" fill="#8440d7"/>
-        <circle cx="20" cy="29" r="7" fill="#1475ed"/>
-        <circle cx="35" cy="18" r="7" fill="#1bb54e"/>
-        <circle cx="53" cy="19" r="7" fill="#ffbf00"/>
-        <circle cx="62" cy="33" r="7" fill="#f34139"/>
-      </svg><span>Colores</span>
-    </button>
-    <button id="back" title="Anterior" aria-label="Anterior" style="--top:#91eeff;--base:#47c5ff;--edge:#207cc6">
-      <svg viewBox="0 0 80 70"><path id="arrow" d="M9 35L41 6Q46 1 46 8V21H68Q72 21 72 26V44Q72 49 67 49H46V62Q46 69 41 64Z" fill="#fffdf1" stroke="#225182" stroke-width="4" stroke-linejoin="round"/></svg>
-    </button>
-    <button id="repeat" style="--top:#bcf984;--base:#7edf56;--edge:#45a638">
-      <svg viewBox="0 0 80 70"><path fill="#fffce1" stroke="#285126" stroke-width="4" stroke-linejoin="round" d="M14 22H26L40 9Q44 6 44 12V58Q44 64 40 61L26 48H14Q10 48 10 43V27Q10 22 14 22Z"/><path d="M54 23Q63 35 54 47M62 15Q80 35 62 55" stroke="#285126" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg>
-      <span>Repetir</span>
-    </button>
-    <button id="forward" title="Siguiente" aria-label="Siguiente" style="--top:#91eeff;--base:#47c5ff;--edge:#207cc6">
-      <svg viewBox="0 0 80 70"><use href="#arrow" transform="translate(80 0) scale(-1 1)"/></svg>
-    </button>
+    <div id="carousel" role="group" aria-label="Categorías">
+      <button id="previousTopics" aria-label="Categorías anteriores" aria-controls="topics">
+        <svg viewBox="0 0 32 40" aria-hidden="true"><path id="chevron" d="M22 6 8 20 22 34" stroke="currentColor" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="topics">
+        <button id="numbers" style="--top:#fff688;--base:#ffcc31;--edge:#db8211">
+          <strong>123</strong><span>Números</span>
+        </button>
+        <button id="letters" style="--top:#ffc0da;--base:#ff81ab;--edge:#df4775">
+          <strong>ABC</strong><span>Letras</span>
+        </button>
+        <button id="animals" style="--top:#e7bcff;--base:#bf89ff;--edge:#8851d2">
+          <svg viewBox="0 0 80 70" aria-hidden="true">
+            <g fill="#fff5df" stroke="#632d4d" stroke-width="3.6" transform="rotate(-9 40 35)">
+              <ellipse cx="12" cy="29" rx="8" ry="11" transform="rotate(-23 12 29)"/>
+              <ellipse cx="30" cy="16" rx="8.5" ry="12"/>
+              <ellipse cx="51" cy="16" rx="8.5" ry="12"/>
+              <ellipse cx="68" cy="29" rx="8" ry="11" transform="rotate(23 68 29)"/>
+              <path d="M22 43Q40 15 58 43C74 63 58 69 47 64Q40 61 33 64C22 69 6 63 22 43Z"/>
+            </g>
+          </svg><span>Animales</span>
+        </button>
+        <button id="colors" style="--top:#a3ffeb;--base:#42dfc5;--edge:#189c90">
+          <svg viewBox="0 0 80 70" aria-hidden="true">
+            <path fill="#fff5df" stroke="#743610" stroke-width="3.6" d="M41 5C20 5 5 20 5 39C5 55 18 65 34 65C43 65 47 60 43 53C38 45 45 41 54 44C67 49 75 42 75 32C75 16 59 5 41 5Z"/>
+            <circle cx="23" cy="47" r="7" fill="#8440d7"/>
+            <circle cx="20" cy="29" r="7" fill="#1475ed"/>
+            <circle cx="35" cy="18" r="7" fill="#1bb54e"/>
+            <circle cx="53" cy="19" r="7" fill="#ffbf00"/>
+            <circle cx="62" cy="33" r="7" fill="#f34139"/>
+          </svg><span>Colores</span>
+        </button>
+        <button id="produce" data-icon="🍎" style="--top:#dcff99;--base:#97eb61;--edge:#53ad39">
+          <span>Frutas y verduras</span>
+        </button>
+        <button id="transport" data-icon="🚗" style="--top:#abebff;--base:#62ccff;--edge:#3193dd">
+          <span>Transportes</span>
+        </button>
+        <button id="body" data-icon="✋" style="--top:#ffc9af;--base:#ff9481;--edge:#dc594b">
+          <span>Cuerpo</span>
+        </button>
+        <button id="shapes" data-icon="triángulo" style="--top:#c7caff;--base:#a6a4ff;--edge:#6863d9">
+          <span>Formas</span>
+        </button>
+        <button id="feelings" data-icon="😃" style="--top:#acffef;--base:#62e8ce;--edge:#23aa90">
+          <span>Emociones</span>
+        </button>
+        <button id="clothes" data-icon="👕" style="--top:#ffdf95;--base:#ffb558;--edge:#da7926">
+          <span>Ropa</span>
+        </button>
+        <button id="home" data-icon="🛋" style="--top:#ffbfc7;--base:#ff909c;--edge:#dc5562">
+          <span>Casa</span>
+        </button>
+        <button id="nature" data-icon="🌳" style="--top:#fff69a;--base:#ffdc5a;--edge:#d89917">
+          <span>Naturaleza</span>
+        </button>
+        <button id="music" data-icon="🎸" style="--top:#ffc7ed;--base:#ff97cd;--edge:#d8599a">
+          <span>Instrumentos</span>
+        </button>
+        <button id="family" data-icon="👨‍👩‍👧‍👦" style="--top:#bdf1ff;--base:#7cd8ff;--edge:#389bda">
+          <span>Familia</span>
+        </button>
+      </div>
+      <button id="nextTopics" aria-label="Más categorías" aria-controls="topics">
+        <svg viewBox="0 0 32 40" aria-hidden="true"><use href="#chevron" transform="translate(32 0) scale(-1 1)"/></svg>
+      </button>
+    </div>
+    <div id="navigation" role="group" aria-label="Tarjetas">
+      <button id="back" title="Anterior" aria-label="Anterior" style="--top:#91eeff;--base:#47c5ff;--edge:#207cc6">
+        <svg viewBox="0 0 80 70"><path id="arrow" d="M9 35L41 6Q46 1 46 8V21H68Q72 21 72 26V44Q72 49 67 49H46V62Q46 69 41 64Z" fill="#fffdf1" stroke="#225182" stroke-width="4" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="repeat" style="--top:#bcf984;--base:#7edf56;--edge:#45a638">
+        <svg viewBox="0 0 80 70"><path fill="#fffce1" stroke="#285126" stroke-width="4" stroke-linejoin="round" d="M14 22H26L40 9Q44 6 44 12V58Q44 64 40 61L26 48H14Q10 48 10 43V27Q10 22 14 22Z"/><path d="M54 23Q63 35 54 47M62 15Q80 35 62 55" stroke="#285126" stroke-width="5.5" stroke-linecap="round" fill="none"/></svg>
+        <span>Repetir</span>
+      </button>
+      <button id="forward" title="Siguiente" aria-label="Siguiente" style="--top:#91eeff;--base:#47c5ff;--edge:#207cc6">
+        <svg viewBox="0 0 80 70"><use href="#arrow" transform="translate(80 0) scale(-1 1)"/></svg>
+      </button>
+    </div>
   </section>
   <section id="moves" aria-label="Monkey moves">
     <button id="swing" style="--top:#fff688;--base:#ffcc31;--edge:#db8211">

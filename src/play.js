@@ -58,7 +58,7 @@ function resize(){
   ctx.imageSmoothingQuality="medium";
   portrait=matchMedia('(max-aspect-ratio:9/10)').matches;
   ox=W*(learning && !portrait ? .306 : .5);oy=H*.168;
-  const bottom=learning?(portrait?H*.51:$('lesson').getBoundingClientRect().top):moves.getBoundingClientRect().top;
+  const bottom=learning?(portrait?$('card').getBoundingClientRect().top-H*.01:$('lesson').getBoundingClientRect().top):moves.getBoundingClientRect().top;
   scale=Math.min((bottom-oy-H*.023)/283,W/(learning&&!portrait?880:334));
   scale=Math.max(.12,scale);
   if(rig)paint(0);

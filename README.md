@@ -12,16 +12,28 @@ Pick **Swing**, **Bounce**, **Spin**, **Dance**, **Peekaboo** or **Magic**. Try 
 
 ## Learn Spanish
 
-Select **Aprender** to start a guided tour through 187 cards with spoken Spanish. Tap a card to hear it again, or turn off **Auto** and use the arrows to go at your own pace.
+Select **Aprender** to start a guided tour through 287 cards with spoken Spanish. Swipe the category buttons or use the yellow arrows to browse the 14 lessons. Tap a card to hear it again, or turn off **Auto** and use the blue arrows to go at your own pace.
+
+The vocabulary lessons use 140 photographs. Numbers and letters show the characters themselves, colors use solid swatches and shapes use simple outlines.
 
 | Button | Lesson |
 | --- | --- |
 | **Números** | Count from 1 to 100 and see each number written out. |
 | **Letras** | Hear the names of all 27 letters, including Ñ. |
-| **Animales** | Learn 48 animal names with photographs. Select the paw to repeat just the animals. |
-| **Colores** | See and hear 12 colors. Select the paint palette to repeat just the colors. |
+| **Animales** | Learn 48 animal names with photographs. |
+| **Colores** | See and hear 12 colors. |
+| **Frutas y verduras** | Name 14 fruits and vegetables. |
+| **Transportes** | Explore 10 ways to travel, from a bicycle to a rocket. |
+| **Cuerpo** | Learn the names of 10 body parts. |
+| **Formas** | Recognize 8 shapes. |
+| **Emociones** | Match 8 facial expressions to feelings. |
+| **Ropa** | Name 10 items of clothing and accessories. |
+| **Casa** | Find 10 everyday objects around the home. |
+| **Naturaleza** | Explore 12 words for weather, plants and landscapes. |
+| **Instrumentos** | Recognize 10 musical instruments. |
+| **Familia** | Learn 8 family words. |
 
-Select **Números** or **Letras** to rejoin the full tour at that lesson. Choose **Jugar** to return to the playground. Sound, pause and fullscreen controls are available in both modes.
+Select any picture or color category to repeat just that lesson. Select **Números** or **Letras** to rejoin the full tour at that lesson. Choose **Jugar** to return to the playground. Sound, pause and fullscreen controls are available in both modes.
 
 ## Play offline
 
@@ -44,7 +56,7 @@ Run `npm test` with Chromium installed at `/usr/bin/chromium`, or point the test
 CHROMIUM="/path/to/chrome" npm test
 ```
 
-The tests run offline and check the controls, touch layouts, animation cycles, photos, color swatches and all 187 voice clips.
+The tests run offline and check the controls, touch layouts, carousel, animation cycles, photos, shapes, color swatches and all 287 voice clips.
 
 ## Deployment
 
@@ -52,4 +64,6 @@ Every push to `main` triggers the [GitHub Pages workflow](.github/workflows/page
 
 ## Credits
 
-The monkey uses the original sprite sheet with hand-traced contours and a [Three.js](https://threejs.org/) skeleton. The jungle illustrations and Spanish voice clips were generated for this project. The app uses [Lilita One](https://fonts.google.com/specimen/Lilita+One) and animal photos from [Unsplash](src/animals/credits.txt). The standalone file includes the font and library licenses and the photo credits.
+The monkey uses the original sprite sheet with hand-traced contours and a [Three.js](https://threejs.org/) skeleton. The jungle illustrations and Spanish voice clips were generated for this project. The app uses [Lilita One](https://fonts.google.com/specimen/Lilita+One) and photos from Unsplash. See the credits for [animals](src/animals/credits.txt) and [other vocabulary](src/photos/credits.txt). The standalone file includes the font and library licenses and the photo credits.
+
+The category buttons include [Twemoji](https://github.com/jdecked/twemoji) graphics by Twitter and other contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), optimized by [@twemoji/svg](https://github.com/boywithkeyboard/twemoji_svg).

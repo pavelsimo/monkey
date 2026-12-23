@@ -10,17 +10,21 @@ export function showCard(next=index){
   index=(next+deck.length)%deck.length;
   age=0;
   const card=deck[index];
-  const {symbol='',word,photo,color}=card;
+  const {symbol='',word,photo,color,icon}=card;
   const visual=$('symbol');
   visual.classList.toggle('photo',!!photo);
+  visual.classList.toggle('picture',!!icon);
   visual.classList.toggle('swatch',!!color);
   visual.style.backgroundColor=color||'';
   visual.classList.toggle('long',symbol.length>2);
-  if(photo){
+  if(icon){
+    visual.replaceChildren(picture(icon));
+  }else if(photo){
     const image=new Image();
     image.alt='';
-    image.dataset.animal=photo;
-    image.src=ANIMAL_PHOTOS[photo];
+    image.dataset.photo=photo;
+    if(!lessons.animals.includes(card))image.className='uncropped';
+    image.src=CARD_PHOTOS[photo];
     visual.replaceChildren(image);
   }else visual.textContent=symbol;
   $('word').textContent=word;
@@ -28,19 +32,43 @@ export function showCard(next=index){
   const recording=cards.indexOf(card);
   $('card').style.setProperty('--ink',inks[recording%inks.length]);
   for(const [id,lesson] of Object.entries(lessons)){
-    $(id).setAttribute('aria-pressed',String(lesson.includes(card)));
+    const button=$(id),active=lesson.includes(card);
+    if(active&&button.getAttribute('aria-pressed')!=='true'){
+      button.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+    button.setAttribute('aria-pressed',String(active));
   }
   visual.animate([
     {transform:'scale(.82) rotate(-5deg)'},{transform:'scale(1.05) rotate(2deg)'},{transform:'scale(1)'}
   ],{duration:380,easing:'ease-out'});
   say(recording);
 }
+function picture(icon){
+  const image=new Image();
+  image.alt='';
+  image.src=LESSON_ICONS[icon];
+  return image;
+}
+function scrollTopics(direction){
+  const strip=$('topics');
+  const last=strip.scrollWidth-strip.clientWidth;
+  const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+  const page=Math.round(strip.clientWidth/step)*step;
+  let left=strip.scrollLeft+direction*page;
+  if(direction>0&&strip.scrollLeft>=last-1)left=0;
+  if(direction<0&&strip.scrollLeft<=1)left=last;
+  strip.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
 export function lessonControls(resume){
   const select=n=>{resume();showCard(n)};
+  $('previousTopics').onclick=()=>scrollTopics(-1);
+  $('nextTopics').onclick=()=>scrollTopics(1);
   for(const [id,lesson] of Object.entries(lessons)){
-    $(id).onclick=()=>{
+    const button=$(id);
+    if(button.dataset.icon)button.prepend(picture(button.dataset.icon));
+    button.onclick=()=>{
       // Numbers and letters jump into the tour. The picture lessons loop independently.
-      deck=id==='animals'||id==='colors'?lesson:cards;
+      deck=id==='numbers'||id==='letters'?cards:lesson;
       select(deck.indexOf(lesson[0]));
     };
   }

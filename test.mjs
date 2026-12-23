@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
-import {animals,cards} from './src/spanish.js';
+import {animals,colors,cards} from './src/spanish.js';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']});
 const errors=[];
 try {
@@ -32,7 +32,7 @@ try {
   await page.mouse.move(683,300);await page.mouse.down();
   await page.mouse.move(898,300,{steps:10});await page.mouse.up();
   assert.equal(await page.locator('.playing').count(),0);
-  for(const [width,height] of [[390,844],[844,390],[768,1024],[320,568]]){
+  for(const [width,height] of [[390,844],[844,390],[768,1024],[944,1024],[320,568]]){
     await page.setViewportSize({width,height});
     await page.waitForFunction(()=>document.querySelector('canvas').width===innerWidth);
     for(const button of await page.locator('button:visible').all()){
@@ -45,6 +45,12 @@ try {
     await page.locator('#animals').tap();
     await page.locator('#symbol img').evaluate(image=>image.decode());
     assert.equal(await page.locator('#word').textContent(),'perro');
+    await page.locator('#colors').tap();
+    assert.equal(await attr('colors'),'true');
+    assert.equal(await attr('animals'),'false');
+    assert.equal(await page.locator('#word').textContent(),'rojo');
+    const swatch=await page.locator('#symbol.swatch').boundingBox();
+    assert(Math.abs(swatch.width-swatch.height)<1);
     for(const button of await page.locator('#lesson button').all()){
       const box=await button.boundingBox();
       assert(box.x>=0&&box.x+box.width<=width&&box.y+box.height<=height);
@@ -94,7 +100,7 @@ try {
         duration:this.buffer.duration,width:get('word').offsetWidth/get('card').clientWidth});
     };
     click('sound');click('mode');
-    const photos=[];
+    const photos=[],swatches=[];
     for(let i=0;i<=total;i++){
       for(let j=0;j<100&&recordings.length<=i;j++)await new Promise(r=>setTimeout(r,5));
       if(recordings.length<=i)throw new Error('No speech on card '+i);
@@ -103,6 +109,9 @@ try {
         await img.decode();
         if(!img.naturalWidth||!img.src.startsWith('data:image/jpeg;base64,'))throw new Error('Missing local photo');
         photos.push(img.dataset.animal);
+      }
+      if(get('symbol').classList.contains('swatch')){
+        swatches.push(getComputedStyle(get('symbol')).backgroundColor);
       }
       if(i<total)step(55);
     }
@@ -117,13 +126,21 @@ try {
     const lastAnimal=get('word').textContent;
     click('auto');step(55);
     const firstAnimal=get('word').textContent;
+    click('colors');click('back');
+    const lastColor=get('word').textContent;
+    step(55);
+    const firstColor=get('word').textContent;
     click('numbers');click('mode');
-    return {cycle,photos,lastAnimal,firstAnimal,frozen,manual,hundred,auto:get('auto').getAttribute('aria-pressed')};
+    return {cycle,photos,swatches,lastAnimal,firstAnimal,lastColor,firstColor,frozen,manual,hundred,auto:get('auto').getAttribute('aria-pressed')};
   },cards.length);
-  assert.deepEqual(lesson.cycle.map(c=>c.symbol||c.word),[...Array.from({length:100},(_,i)=>String(i+1)),...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',...animals.map(a=>a.word),'1']);
-  assert.equal(lesson.lastAnimal,'delfín');
+  assert.deepEqual(lesson.cycle.map(c=>c.symbol||c.word),[...Array.from({length:100},(_,i)=>String(i+1)),...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',...animals.map(a=>a.word),...colors.map(c=>c.word),'1']);
+  assert.equal(lesson.lastAnimal,'ballena');
   assert.equal(lesson.firstAnimal,'perro');
+  assert.equal(lesson.lastColor,'celeste');
+  assert.equal(lesson.firstColor,'rojo');
   assert.deepEqual(lesson.photos,animals.map(a=>a.photo));
+  assert.deepEqual(lesson.swatches,colors.map(({color})=>
+    'rgb('+Buffer.from(color.slice(1),'hex').join(', ')+')'));
   assert(lesson.cycle.every(c=>c.duration>.25&&c.duration<3.25));
   assert(lesson.cycle.every(c=>c.width<.96),JSON.stringify(lesson.cycle.filter(c=>c.width>=.96)));
   assert.equal(lesson.cycle[114].word,'eñe');
@@ -132,5 +149,5 @@ try {
   assert.equal(lesson.hundred,'100');
   assert.equal(lesson.auto,'false');
   assert.deepEqual(errors,[]);
-  console.log(`Offline play, controls, drag, fullscreen, touch, layouts, automatic rounds, ${animals.length} photos and ${cards.length} Spanish recordings passed.`);
+  console.log(`Offline play, controls, drag, fullscreen, touch, layouts, automatic rounds, ${animals.length} photos, ${colors.length} colors and ${cards.length} Spanish recordings passed.`);
 } finally { await browser.close(); }

@@ -1,23 +1,21 @@
-import {cards,numbers,letters,animals} from './spanish.js';
+import {cards,lessons} from './spanish.js';
 import {say,stopVoice} from './sound.js';
 import {ease} from './moves.js';
 const $=id=>document.getElementById(id);
-const colors=['#fa6350','#478fee','#38af71','#9d66dc','#ef8b22','#e7528e'];
+const inks=['#fa6350','#478fee','#38af71','#9d66dc','#ef8b22','#e7528e'];
 const duration=3.25;
-const animalStart=numbers.length+letters.length;
-let index=0,age=0,animalsOnly=false;
+let index=0,age=0,deck=cards;
 
 export function showCard(next=index){
-  // Selecting the paw keeps the animal lesson on repeat. The full tour
-  // still travels through all three lessons before returning to one.
-  index=animalsOnly
-    ? animalStart+(next-animalStart+animals.length)%animals.length
-    : (next+cards.length)%cards.length;
+  index=(next+deck.length)%deck.length;
   age=0;
-  const {symbol,word,photo}=cards[index];
+  const card=deck[index];
+  const {symbol='',word,photo,color}=card;
   const visual=$('symbol');
   visual.classList.toggle('photo',!!photo);
-  visual.classList.toggle('long',!photo&&symbol.length>2);
+  visual.classList.toggle('swatch',!!color);
+  visual.style.backgroundColor=color||'';
+  visual.classList.toggle('long',symbol.length>2);
   if(photo){
     const image=new Image();
     image.alt='';
@@ -27,20 +25,25 @@ export function showCard(next=index){
   }else visual.textContent=symbol;
   $('word').textContent=word;
   $('word').classList.toggle('long',word.length>=12);
-  $('card').style.setProperty('--ink',colors[index%colors.length]);
-  $('numbers').setAttribute('aria-pressed',String(index<numbers.length));
-  $('letters').setAttribute('aria-pressed',String(index>=numbers.length&&index<animalStart));
-  $('animals').setAttribute('aria-pressed',String(!!photo));
+  const recording=cards.indexOf(card);
+  $('card').style.setProperty('--ink',inks[recording%inks.length]);
+  for(const [id,lesson] of Object.entries(lessons)){
+    $(id).setAttribute('aria-pressed',String(lesson.includes(card)));
+  }
   visual.animate([
     {transform:'scale(.82) rotate(-5deg)'},{transform:'scale(1.05) rotate(2deg)'},{transform:'scale(1)'}
   ],{duration:380,easing:'ease-out'});
-  say(index);
+  say(recording);
 }
 export function lessonControls(resume){
   const select=n=>{resume();showCard(n)};
-  $('numbers').onclick=()=>{animalsOnly=false;select(0)};
-  $('letters').onclick=()=>{animalsOnly=false;select(numbers.length)};
-  $('animals').onclick=()=>{animalsOnly=true;select(animalStart)};
+  for(const [id,lesson] of Object.entries(lessons)){
+    $(id).onclick=()=>{
+      // Numbers and letters jump into the tour. The picture lessons loop independently.
+      deck=id==='animals'||id==='colors'?lesson:cards;
+      select(deck.indexOf(lesson[0]));
+    };
+  }
   $('back').onclick=()=>select(index-1);
   $('forward').onclick=()=>select(index+1);
   $('repeat').onclick=$('card').onclick=()=>select(index);

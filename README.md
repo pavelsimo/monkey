@@ -12,15 +12,16 @@ Pick **Swing**, **Bounce**, **Spin**, **Dance**, **Peekaboo** or **Magic**. Try 
 
 ## Learn Spanish
 
-Select **Aprender** to start a guided tour through 151 cards with spoken Spanish. Tap a card to hear it again, or turn off **Auto** and use the arrows to go at your own pace.
+Select **Aprender** to start a guided tour through 187 cards with spoken Spanish. Tap a card to hear it again, or turn off **Auto** and use the arrows to go at your own pace.
 
 | Button | Lesson |
 | --- | --- |
 | **Números** | Count from 1 to 100 and see each number written out. |
 | **Letras** | Hear the names of all 27 letters, including Ñ. |
-| **Animales** | Learn 24 animal names with photographs. Select the paw to repeat just the animals. |
+| **Animales** | Learn 48 animal names with photographs. Select the paw to repeat just the animals. |
+| **Colores** | See and hear 12 colors. Select the paint palette to repeat just the colors. |
 
-Choose **Jugar** to return to the playground. Sound, pause and fullscreen controls are available in both modes.
+Select **Números** or **Letras** to rejoin the full tour at that lesson. Choose **Jugar** to return to the playground. Sound, pause and fullscreen controls are available in both modes.
 
 ## Play offline
 
@@ -43,7 +44,7 @@ Run `npm test` with Chromium installed at `/usr/bin/chromium`, or point the test
 CHROMIUM="/path/to/chrome" npm test
 ```
 
-The tests run offline and check the controls, touch layouts, animation cycles, photos and all 151 voice clips.
+The tests run offline and check the controls, touch layouts, animation cycles, photos, color swatches and all 187 voice clips.
 
 ## Deployment
 

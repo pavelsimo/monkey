@@ -1,7 +1,7 @@
 Fotografías de Unsplash • https://unsplash.com/license
 
 manzana @amit_lahav https://unsplash.com/photos/red-apple-on-white-background-rxN2MRdFJVg
-plátano @mockupgraphics https://unsplash.com/photos/yellow-banana-on-white-background-Kl3467edwsE
+banana @mockupgraphics https://unsplash.com/photos/yellow-banana-on-white-background-Kl3467edwsE
 fresa @allecgomes https://unsplash.com/photos/red-strawberry-fruit-with-white-background-xnRg3xDcNnE
 pera @mockupgraphics https://unsplash.com/photos/pear-with-yellow-and-red-skin-haSJEJYzl5A
 uvas @le_y0u https://unsplash.com/photos/a-bunch-of-ripe-red-grapes-hanging-from-a-vine-abUZLZ517Ms
@@ -13,8 +13,8 @@ zanahoria @armandoarauz https://unsplash.com/photos/3-carrots-on-brown-wooden-ta
 tomate @avincp https://unsplash.com/photos/red-tomato-on-gray-concrete-surface-OlXUUQedQyM
 brócoli @kjenswold https://unsplash.com/photos/a-close-up-of-broccoli-on-a-white-background-TL6bTnQWMbk
 pepino @markuswinkler https://unsplash.com/photos/sliced-cucumber-on-white-surface-L8GbxVUQ-f0
-patata @lmablankers https://unsplash.com/photos/brown-potato-lot-B0s3Xndk6tw
-coche @benz_photography https://unsplash.com/photos/a-red-sports-car-parked-on-a-street-oNN6JVqhPCQ
+papa @lmablankers https://unsplash.com/photos/brown-potato-lot-B0s3Xndk6tw
+carro @benz_photography https://unsplash.com/photos/a-red-sports-car-parked-on-a-street-oNN6JVqhPCQ
 avión @snowjam https://unsplash.com/photos/air-canada-airline-X_MOr6oa4-k
 barco @hectorelizaldepina https://unsplash.com/photos/a-large-white-cruise-ship-sails-on-blue-ocean-water-c5YDbE5pH7k
 tren @drc1948 https://unsplash.com/photos/black-and-red-train-passing-through-forest-mHqIs22M2Kw
@@ -36,7 +36,7 @@ diente @teravis_sk https://unsplash.com/photos/a-close-up-of-a-womans-mouth-with
 brazo @enginakyurt https://unsplash.com/photos/persons-right-hand-on-black-background-Q2rfH3GW39c
 feliz @chriscreations__ https://unsplash.com/photos/young-girl-with-arms-raised-in-celebration-tLC9kFzxshw
 triste @mero_dnt https://unsplash.com/photos/boy-leaning-on-white-chair-TV1QYUtTxJ8
-enfadado @lacostercell https://unsplash.com/photos/a-young-girl-with-her-hands-on-her-face-8mNOjtfxfbs
+enojado @lacostercell https://unsplash.com/photos/a-young-girl-with-her-hands-on-her-face-8mNOjtfxfbs
 sorprendido @silverkblack https://unsplash.com/photos/woman-with-surprised-expression-against-dark-background-30t6t9-XDh8
 asustado @silverkblack https://unsplash.com/photos/a-surprised-woman-with-hand-over-her-mouth-j4w_JdK_nEg
 cansado @sammywilliams https://unsplash.com/photos/man-in-white-long-sleeve-shirt-DIBwWsoshGE
@@ -46,11 +46,11 @@ camiseta @cristofer https://unsplash.com/photos/hanged-grey-shirt-on-white-wall-
 pantalón @blueeyeaa https://unsplash.com/photos/a-pair-of-blue-jeans-on-a-white-background-9yoXrG6Er_g
 vestido @1rfn https://unsplash.com/photos/woman-in-red-sleeveless-dress-standing-on-gray-concrete-floor-during-daytime-tyfqOL1FAQc
 zapatos @wallofxavier https://unsplash.com/photos/pair-of-white-nike-high-top-shoes-SxAXphIPWeg
-calcetines @vinikhill https://unsplash.com/photos/a-pair-of-green-socks-laying-on-top-of-a-white-surface-8Al2ylhlCYk
+medias @vinikhill https://unsplash.com/photos/a-pair-of-green-socks-laying-on-top-of-a-white-surface-8Al2ylhlCYk
 abrigo @bundo https://unsplash.com/photos/woman-wearing-brown-notched-lapel-coat-AhBR8UGvsGU
 gorra @mediamodifier https://unsplash.com/photos/white-baseball-cap-on-white-surface-t8HiP3e5abg
 guantes @visualsbying https://unsplash.com/photos/a-pair-of-gloves-sitting-on-top-of-a-wooden-floor-PCw9W3FoJUo
-gafas @purzlbaum https://unsplash.com/photos/black-framed-eyeglasses-e8TtkC5xyv4
+lentes @purzlbaum https://unsplash.com/photos/black-framed-eyeglasses-e8TtkC5xyv4
 botas @zacwolff https://unsplash.com/photos/brown-leather-lace-up-boots-esxf7PJmExQ
 mesa @vendedorescostalive https://unsplash.com/photos/wooden-dining-table-with-six-upholstered-chairs-h_BP6DlGOvo
 silla @sammoghadam https://unsplash.com/photos/gray-and-white-padded-chair-kvmdsTrGOBM
@@ -61,7 +61,7 @@ llave @zanardi https://unsplash.com/photos/black-and-silver-skeleton-key-GJY1eAw
 cuchara @ankumpan https://unsplash.com/photos/silver-spoon-on-white-table-sL1E3sUxcAs
 sofá @personal_graphic https://unsplash.com/photos/a-brown-leather-couch-sitting-on-top-of-a-white-floor-4Co4l84sJWg
 espejo @toothandtoad https://unsplash.com/photos/hand-holding-an-ornate-antique-mirror-with-yellow-flowers-OR-E8xQCX2U
-bañera @francotheshooter https://unsplash.com/photos/a-modern-bathtub-with-towels-draped-over-the-side-nDERc229LpE
+tina @francotheshooter https://unsplash.com/photos/a-modern-bathtub-with-towels-draped-over-the-side-nDERc229LpE
 sol @wildandbeyondbyvivek https://unsplash.com/photos/low-light-photo-of-sun-obsBswnv7FI
 luna @mikepetrucci https://unsplash.com/photos/full-moon-photography-uIf6H1or1nE
 nube @cirro_frame https://unsplash.com/photos/white-cumulus-cloud-in-blue-sky-Xsw7YwEUqhE

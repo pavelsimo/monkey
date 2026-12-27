@@ -2,7 +2,8 @@ import {monkey,clamp} from './puppet.js';
 import {pose,lengths} from './moves.js';
 import {effects} from './effects.js';
 import {unlock,mute,tone,music} from './sound.js';
-import {lessonControls,lessonFrame,lessonPose,showCard,silence} from './lesson.js';
+import {settings,updateControl} from './settings.js';
+import {translateLesson,lessonControls,lessonFrame,lessonPose,showCard,silence} from './lesson.js';
 const $=s=>document.getElementById(s);
 const stage=$('stage'),ctx=stage.getContext('2d'),moves=$('moves');
 const fx=effects(ctx), drag={angle:0,speed:0,target:0,holding:false};
@@ -19,8 +20,7 @@ function nextMove(){
 }
 function setAuto(value){
   automatic=value;
-  $('auto').setAttribute('aria-pressed',String(automatic));
-  $('auto').title=automatic?'Stop continuous play':'Start continuous play';
+  updateControl('auto',automatic);
 }
 $('auto').onclick=()=>{
   setAuto(!automatic);
@@ -37,9 +37,8 @@ $('mode').onclick=()=>{
   if(!learning)playAuto=automatic;
   learning=!learning;
   setAuto(learning||playAuto);
-  $('mode').setAttribute('aria-pressed',String(learning));
-  $('mode').title=learning?'Volver a jugar':'Aprender en español';
-  $('lesson').hidden=$('card').hidden=!learning;
+  updateControl('mode',learning);
+  $('lesson').hidden=$('flashcards').hidden=!learning;
   moves.hidden=learning;
   action.name='';
   buttons.forEach(b=>b.classList.remove('playing'));
@@ -63,15 +62,15 @@ function resize(){
   scale=Math.max(.12,scale);
   if(rig)paint(0);
 }
-function setButton(id,pressed,label){
-  const b=$(id);
-  b.setAttribute('aria-pressed',String(pressed));
-  b.setAttribute('aria-label',label);
-  b.title=label;
-}
+const preferences=$('preferences');
+settings(()=>{
+  silence();
+  last=0;
+},()=>translateLesson(learning,paused));
+
 function pause(value){
   paused=value;
-  setButton('pause',paused,paused?'Resume':'Pause');
+  updateControl('pause',paused);
   last=0;
 }
 $('pause').onclick=()=>{
@@ -83,7 +82,7 @@ $('pause').onclick=()=>{
 };
 $('sound').onclick=()=>{
   const sound=mute(learning);
-  setButton('sound',sound,sound?'Mute sounds':'Turn sounds on');
+  updateControl('sound',sound);
   if(learning){
     if(sound&&!paused)showCard();
     else silence();
@@ -103,7 +102,7 @@ full.onclick=async()=>{
 };
 for(const evt of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(evt,()=>{
   const on=!!(document.fullscreenElement||document.webkitFullscreenElement);
-  setButton('full',on,on?'Exit full screen':'Full screen');
+  updateControl('full',on);
 });
 function play(name){
   unlock();
@@ -120,7 +119,7 @@ function play(name){
 }
 buttons.forEach(b=>b.onclick=()=>play(b.id));
 window.addEventListener('keydown',e=>{
-  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(preferences.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
   if(learning){
     if(e.key==='ArrowRight')$('forward').click();
     if(e.key==='ArrowLeft')$('back').click();
@@ -199,7 +198,7 @@ function paint(dt){
   fx.foreground(time,dt,width,joints,action,u);
 }
 function loop(ms){
-  if(!paused){
+  if(!paused&&!preferences.open){
     const dt=last?Math.min(.06,(ms-last)*.001):0;
     last=ms;time+=dt;
     paint(dt);

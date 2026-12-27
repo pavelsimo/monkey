@@ -37,7 +37,7 @@
     </svg>
   </h1>
   <nav aria-label="Playback controls">
-    <button id="mode" lang="es" aria-pressed="false" title="Aprender en español">
+    <button id="mode" aria-pressed="false" title="Aprender en español">
       <svg viewBox="0 0 42 36" aria-hidden="true">
         <g class="off" stroke="#74370f" stroke-linejoin="round" stroke-width="2.4">
           <path fill="#59beff" d="M2 7H40V32Q31 28 21 33Q12 28 2 32Z"/>
@@ -48,7 +48,7 @@
       </svg><span class="off">Aprender</span><span class="on">Jugar</span>
     </button>
     <button id="auto" aria-pressed="false" title="Start continuous play">
-      Auto <span aria-hidden="true"></span>
+      <b>Auto</b><span aria-hidden="true"></span>
     </button>
     <button id="sound" aria-label="Mute sounds" title="Mute sounds" aria-pressed="true">
       <svg viewBox="0 0 36 36"><path fill="currentColor" d="M4 13 Q4 11 7 11 H10 L18 5 Q21 3 21 7 V29 Q21 33 18 31 L10 25 H7 Q4 25 4 22Z"/>
@@ -69,11 +69,33 @@
         <path class="on" d="M5 13 H13 V5 M23 5 V13 H31 M31 23 H23 V31 M13 31 V23 H5"/>
       </svg>
     </button>
+    <button id="settings" aria-haspopup="dialog" aria-controls="preferences">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+        <circle cx="18" cy="18" r="10" stroke="currentColor" stroke-width="8" fill="none"/>
+        <path id="teeth" d="M15 2Q15 1 16 1H20Q21 1 21 2L22 7H14ZM15 34Q15 35 16 35H20Q21 35 21 34L22 29H14Z"/>
+        <use href="#teeth" transform="rotate(45 18 18)"/>
+        <use href="#teeth" transform="rotate(90 18 18)"/>
+        <use href="#teeth" transform="rotate(135 18 18)"/>
+      </svg>
+    </button>
   </nav>
-  <button id="card" hidden lang="es" title="Repetir" aria-live="polite" aria-atomic="true">
-    <span id="symbol"></span><span id="word"></span>
-  </button>
-  <section id="lesson" hidden lang="es" aria-label="Aprender en español">
+  <dialog id="preferences" aria-labelledby="settingsTitle">
+    <button id="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+    </button>
+    <h2 id="settingsTitle"></h2>
+    <h3 id="language"></h3>
+    <div id="choices" role="group" aria-labelledby="language"></div>
+  </dialog>
+  <div id="flashcards" hidden>
+    <button id="card" title="Repetir" aria-live="polite" aria-atomic="true">
+      <span id="symbol"></span><span id="word"></span><span id="pinyin" lang="zh-Latn-pinyin"></span>
+    </button>
+    <button id="dots" hidden title="Repetir">
+      <svg aria-hidden="true"></svg>
+    </button>
+  </div>
+  <section id="lesson" hidden aria-label="Aprender en español">
     <div id="carousel" role="group" aria-label="Categorías">
       <button id="previousTopics" aria-label="Categorías anteriores" aria-controls="topics">
         <svg viewBox="0 0 32 40" aria-hidden="true"><path id="chevron" d="M22 6 8 20 22 34" stroke="currentColor" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>

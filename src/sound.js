@@ -51,9 +51,13 @@ export function music(action,u){
   if(action.name==='dance'&&n%2===0)tone(n%4===0?0:3,0,.53);
 }
 
-// A separate, embedded recording for each Spanish flashcard. Discard a pending
+// A separate, embedded recording for each flashcard. Discard a pending
 // decode if a newer card was selected or playback stopped in the meantime.
-import clips from './voice.json';
+import es from './voice.json';
+import de from './voice-de.json';
+import en from './voice-en.json';
+import zh from './voice-zh.json';
+const clips={es,de,en,zh};
 let speaker, utterance=0;
 export function stopVoice(){
   utterance++;
@@ -63,12 +67,12 @@ export function stopVoice(){
     speaker=null;
   }
 }
-export async function say(index){
+export async function say(language,index){
   stopVoice();
   unlock();
   if(!audio||!enabled)return;
   const token=utterance;
-  const bytes=Uint8Array.from(atob(clips[index]),ch=>ch.charCodeAt(0));
+  const bytes=Uint8Array.from(atob(clips[language][index]),ch=>ch.charCodeAt(0));
   const buffer=await audio.decodeAudioData(bytes.buffer);
   if(token!==utterance||!enabled)return;
   speaker=audio.createBufferSource();

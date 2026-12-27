@@ -1,5 +1,7 @@
 import { build } from 'esbuild';
 import { readFileSync as read, writeFileSync as write } from 'node:fs';
+import { languages } from './src/languages.js';
+import { lessonsFor } from './src/vocabulary.js';
 import { animals, cards, lessons } from './src/spanish.js';
 import { illustration } from './src/illustrations.js';
 
@@ -19,14 +21,19 @@ for(const icon of new Set([...menuIcons,...lessons.shapes.map(card=>card.icon)])
   const svg=illustration(icon) ?? txt('node_modules/@twemoji/svg/'+code+'.svg');
   icons[icon]='data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64');
 }
-if(JSON.parse(txt('src/voice.json')).length!==cards.length) throw Error('Each Spanish card needs one recording');
+for(const lang of Object.keys(languages)){
+  const file=lang==='es'?'voice.json':`voice-${lang}.json`;
+  const deck=Object.values(lessonsFor(lang)).flat();
+  if(JSON.parse(txt('src/'+file)).length!==deck.length)throw Error('Missing recording for '+lang);
+}
 const bundle = await build({entryPoints:['src/play.js'], bundle:true, write:false, minify:true, legalComments:'inline', target:'es2020',
   define:{CARD_PHOTOS:JSON.stringify(photos),LESSON_ICONS:JSON.stringify(icons)}});
 const twemoji='Twemoji graphics © Twitter and other contributors, https://github.com/jdecked/twemoji (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Optimized SVGs via @twemoji/svg.';
-const licenses = [txt('src/animals/credits.txt'),txt('src/photos/credits.txt'),twemoji,...['three','@fontsource/lilita-one'].map(pkg=>txt('node_modules/'+pkg+'/LICENSE'))].join('\n');
+const licenses = [txt('src/mandarin-credits.txt'),txt('src/noto-license.txt'),txt('src/animals/credits.txt'),txt('src/photos/credits.txt'),twemoji,...['three','@fontsource/lilita-one'].map(pkg=>txt('node_modules/'+pkg+'/LICENSE'))].join('\n');
 const html = template
   .replace('/*STYLE*/',()=>txt('src/style.css'))
   .replace('@FONT@',()=>data('node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2','font/woff2'))
+  .replace('@CHINESE@',()=>data('src/chinese.woff2','font/woff2'))
   .replace('@JUNGLE@',()=>data('src/jungle.png','image/png'))
   .replace('@PORTRAIT@',()=>data('src/portrait.png','image/png'))
   .replace('@MONKEY@',()=>data('src/monkey.png','image/png'))

@@ -9,64 +9,70 @@ export const numbers = Array.from({length:100},(_,i)=>{
   const word=first[i] ?? (tens[Math.floor(n/10)-3]+(units?' y '+first[units-1]:''));
   return {symbol:String(n),word};
 });
-const names = 'a,be,ce,de,e,efe,ge,hache,i,jota,ka,ele,eme,ene,eñe,o,pe,cu,erre,ese,te,u,uve,uve doble,equis,ye,zeta'.split(',');
+const names = 'a,be,ce,de,e,efe,ge,hache,i,jota,ka,ele,eme,ene,eñe,o,pe,cu,erre,ese,te,u,ve,doble u,equis,ye,zeta'.split(',');
 export const letters = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].map((symbol,i)=>({symbol,word:names[i]}));
-const photos = words=>words.map(word=>({word,photo:word.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}));
+const withoutArticle=word=>word.replace(/^(el|la|los|las) /,'');
+const photos = words=>words.map(word=>{
+  const noun=withoutArticle(word);
+  // Keep the potato photo separate from papá after removing accents.
+  const photo=noun==='papa'?'patata':noun.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return {word,photo};
+});
 export const animals = photos([
-  'perro','gato','conejo','pez','pájaro','tortuga',
-  'vaca','caballo','cerdo','oveja','cabra','gallina',
-  'pato','rana','mariposa','león','elefante','jirafa',
-  'mono','cebra','tigre','oso','pingüino','delfín',
-  'zorro','lobo','ciervo','ardilla','erizo','mapache',
-  'panda','koala','canguro','camello','rinoceronte','hipopótamo',
-  'cocodrilo','serpiente','búho','águila','loro','flamenco',
-  'abeja','caracol','cangrejo','pulpo','tiburón','ballena'
+  'el perro','el gato','el conejo','el pez','el pájaro','la tortuga',
+  'la vaca','el caballo','el cerdo','la oveja','la cabra','la gallina',
+  'el pato','la rana','la mariposa','el león','el elefante','la jirafa',
+  'el mono','la cebra','el tigre','el oso','el pingüino','el delfín',
+  'el zorro','el lobo','el venado','la ardilla','el erizo','el mapache',
+  'el panda','el koala','el canguro','el camello','el rinoceronte','el hipopótamo',
+  'el cocodrilo','la serpiente','el búho','el águila','el loro','el flamenco',
+  'la abeja','el caracol','el cangrejo','el pulpo','el tiburón','la ballena'
 ]);
 export const colors = [
-  ['rojo','#ed2424'],['amarillo','#ffdf00'],['azul','#165bed'],
-  ['verde','#18ac46'],['naranja','#ff8100'],['morado','#8b32c9'],
-  ['rosa','#ff85ba'],['marrón','#8c4a25'],['blanco','#ffffff'],
-  ['negro','#000000'],['gris','#919191'],['celeste','#75d5ff']
+  ['el rojo','#ed2424'],['el amarillo','#ffdf00'],['el azul','#165bed'],
+  ['el verde','#18ac46'],['el naranja','#ff8100'],['el morado','#8b32c9'],
+  ['el rosa','#ff85ba'],['el café','#8c4a25'],['el blanco','#ffffff'],
+  ['el negro','#000000'],['el gris','#919191'],['el celeste','#75d5ff']
 ].map(([word,color])=>({word,color}));
 // Keep the full tour in the same order as the recordings in voice.json.
 export const lessons = {
   numbers,letters,animals,colors,
   produce:photos([
-    'manzana','plátano','fresa','pera','uvas','sandía','limón',
-    'piña','cerezas','zanahoria','tomate','brócoli','pepino','patata'
+    'la manzana','la banana','la fresa','la pera','las uvas','la sandía','el limón',
+    'la piña','las cerezas','la zanahoria','el tomate','el brócoli','el pepino','la papa'
   ]),
   transport:photos([
-    'coche','avión','barco','tren','bicicleta',
-    'autobús','camión','moto','helicóptero','cohete'
+    'el carro','el avión','el barco','el tren','la bicicleta',
+    'el autobús','el camión','la moto','el helicóptero','el cohete'
   ]),
   body:photos([
-    'ojos','nariz','boca','oreja','mano',
-    'pie','pierna','lengua','diente','brazo'
+    'los ojos','la nariz','la boca','la oreja','la mano',
+    'el pie','la pierna','la lengua','el diente','el brazo'
   ]),
   shapes:[
-    'círculo','cuadrado','triángulo','rectángulo','óvalo','rombo','estrella','corazón'
-  ].map(word=>({word,icon:word})),
+    'el círculo','el cuadrado','el triángulo','el rectángulo','el óvalo','el rombo','la estrella','el corazón'
+  ].map(word=>({word,icon:withoutArticle(word)})),
   feelings:photos([
-    'feliz','triste','enfadado','sorprendido','asustado','cansado','avergonzado','enamorado'
+    'feliz','triste','enojado','sorprendido','asustado','cansado','avergonzado','enamorado'
   ]),
   clothes:photos([
-    'camiseta','pantalón','vestido','zapatos','calcetines',
-    'abrigo','gorra','guantes','gafas','botas'
+    'la camiseta','el pantalón','el vestido','los zapatos','las medias',
+    'el abrigo','la gorra','los guantes','los lentes','las botas'
   ]),
   home:photos([
-    'mesa','silla','cama','puerta','reloj',
-    'llave','cuchara','sofá','espejo','bañera'
+    'la mesa','la silla','la cama','la puerta','el reloj',
+    'la llave','la cuchara','el sofá','el espejo','la tina'
   ]),
   nature:photos([
-    'sol','luna','nube','lluvia','nieve','arcoíris',
-    'árbol','flor','hoja','montaña','volcán','ola'
+    'el sol','la luna','la nube','la lluvia','la nieve','el arcoíris',
+    'el árbol','la flor','la hoja','la montaña','el volcán','la ola'
   ]),
   music:photos([
-    'guitarra','piano','tambor','violín','trompeta',
-    'saxofón','flauta','acordeón','maracas','campana'
+    'la guitarra','el piano','el tambor','el violín','la trompeta',
+    'el saxofón','la flauta','el acordeón','las maracas','la campana'
   ]),
   family:photos([
-    'mamá','papá','abuela','abuelo','hermano','hermana','bebé','familia'
+    'la mamá','el papá','la abuela','el abuelo','el hermano','la hermana','el bebé','la familia'
   ])
 };
 export const cards = Object.values(lessons).flat();
